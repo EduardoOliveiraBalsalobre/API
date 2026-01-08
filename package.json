@@ -1,22 +1,10 @@
 {
-  "name": "json-server-backend",
+  "name": "coffee-backend",
   "version": "1.0.0",
-  "description": "Backend separado para meu projeto React usando JSON Server",
-  "main": "index.js",
+  "main": "dist/server.js",
   "scripts": {
-    "start": "json-server db.json --port $PORT"
-  },
-  "dependencies": {
-    "json-server": "^0.17.3"
-  },
-  "engines": {
-    "node": ">=18"
-  },
-  "keywords": [
-    "json-server",
-    "backend",
-    "mock-api"
-  ],
-  "author": "Eduardo Oliveira Balsalobre",
-  "license": "MIT"
+    "dev": "ts-node-dev --respawn src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js"
+  }
 }
