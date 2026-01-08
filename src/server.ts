@@ -1,13 +1,15 @@
 import express, { Request, Response } from "express";
 import cors from "cors";
 import fs from "fs";
+import path from "path";
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
-const DB_PATH = "./db.json";
+// Caminho correto para o Render
+const DB_PATH = path.join(__dirname, "../db.json");
 
 type DB = {
   products: any[];
@@ -59,6 +61,8 @@ app.get("/orders/:id", (req: Request, res: Response) => {
   res.json(order);
 });
 
+// =====================
+// SERVIDOR
 // =====================
 const PORT = process.env.PORT || 3333;
 
